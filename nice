@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeZA - South Africa's Premier Trading Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #007749; /* SA flag green */
+            --secondary: #001489; /* SA flag blue */
+            --accent: #DE3831; /* SA flag red */
+            --gold: #FFB81C; /* SA flag gold */
+            --black: #000000;
+            --white: #FFFFFF;
+            --dark-bg: #121212;
+            --card-bg: #1E1E1E;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Avenir', 'Helvetica', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* SA Flag Inspired Header */
+        .header {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .za-flag {
+            display: inline-block;
+            width: 24px;
+            height: 16px;
+            background: linear-gradient(90deg, var(--primary) 33%, var(--white) 33%, var(--white) 66%, var(--secondary) 66%);
+            border-left: 8px solid var(--accent);
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* ZAR Currency Styling */
+        .zar {
+            font-family: 'Arial', sans-serif;
+            font-weight: 600;
+        }
+
+        .zar::before {
+            content: 'R ';
+            color: var(--gold);
+        }
+
+        /* Navigation */
+        .nav-main {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .balance-card {
+            background: var(--card-bg);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .balance-label {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .balance-amount {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* SA Market Overview */
+        .sa-market-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .section-title i {
+            color: var(--gold);
+        }
+
+        .jse-indices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .index-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .index-card.top40 {
+            border-left-color: var(--gold);
+        }
+
+        .index-name {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .index-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .index-change.positive {
+            color: #4CAF50;
+        }
+
+        .index-change.negative {
+            color: #F44336;
+        }
+
+        /* Currency Pairs - SA Focus */
+        .currency-pairs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .currency-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .currency-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .currency-pair {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .zar-currency {
+            color: var(--gold);
+        }
+
+        /* Trading Interface */
+        .trading-interface {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            height: 500px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .instrument-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .instrument-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .instrument-btn.active {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        /* Order Form - SA Style */
+        .order-form-sa {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .order-type-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-type-btn {
+            padding: 0.8rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .order-type-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-trade {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, var(--primary), #00A86B);
+            color: white;
+        }
+
+        .btn-sell {
+            background: linear-gradient(135deg, var(--accent), #C62828);
+            color: white;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 119, 73, 0.4);
+        }
+
+        .btn-sell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(222, 56, 49, 0.4);
+        }
+
+        /* SA Stocks Grid */
+        .sa-stocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stock-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .stock-symbol {
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stock-name {
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Regulatory Compliance Section */
+        .compliance-banner {
+            background: linear-gradient(135deg, var(--secondary), #002366);
+            border-left: 5px solid var(--gold);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .fsca-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+        }
+
+        /* SA Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer - SA Specific */
+        .footer-sa {
+            background: var(--card-bg);
+            margin-top: 3rem;
+            padding: 2rem;
+            border-top: 3px solid var(--primary);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--gold);
+        }
+
+        .disclaimer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .trading-interface {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-main {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-main {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .user-area {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .jse-indices {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with SA Theme -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <span class="logo-text">TradeZA</span>
+                <span class="za-flag"></span>
+            </div>
+            
+            <nav class="nav-main">
+                <a href="#" class="nav-item active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fas fa-rand-sign"></i> JSE Markets</a>
+                <a href="#" class="nav-item"><i class="fas fa-exchange-alt"></i> Trade</a>
+                <a href="#" class="nav-item"><i class="fas fa-wallet"></i> ZAR Wallet</a>
+                <a href="#" class="nav-item"><i class="fas fa-university"></i> SA Tax Tools</a>
+            </nav>
+            
+            <div class="user-area">
+                <div class="balance-card">
+                    <div class="balance-label">Available Balance</div>
+                    <div class="balance-amount zar">85,430.50</div>
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--gold);"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- SA Market Overview -->
+        <section class="sa-market-section">
+            <h2 class="section-title">
+                <i class="fas fa-flag"></i>
+                South African Markets
+            </h2>
+            
+            <div class="jse-indices">
+                <div class="index-card top40">
+                    <div class="index-name">
+                        <h3>JSE Top 40</h3>
+                        <span class="index-change positive">+1.24%</span>
+                    </div>
+                    <div class="index-value zar">68,245.12</div>
+                    <div class="index-volume">Vol: R12.4B</div>
+                </div>
+                
+                <div class="index-card">
+                    <div class="index-name">
+                        <h3>ALSI</h3>
+                        <span class="index-change positive">+0.89%</span>
+                    </div>
+                    <div class="index-value zar">72,189.34</div>
+                    <div class="index-volume">Vol: R8.7B</div>
+                </div>
+                
+                <div class="index-card">
+                    <div class="index-name">
+                        <h3>USD/ZAR</h3>
+                        <span class="index-change negative">-0.45%</span>
+                    </div>
+                    <div class="index-value">R18.45</div>
+                    <div class="index-volume">SARB Rate: 8.25%</div>
+                </div>
+            </div>
+            
+            <!-- Currency Pairs -->
+            <h3 style="margin-top: 1.5rem; color: var(--gold);">Major Currency Pairs</h3>
+            <div class="currency-pairs">
+                <div class="currency-card">
+                    <div class="currency-pair"><span class="zar-currency">ZAR</span>/USD</div>
+                    <div class="currency-rate">R18.45</div>
+                    <div class="currency-change negative">-0.23%</div>
+                </div>
+                <div class="currency-card">
+                    <div class="currency-pair"><span class="zar-currency">ZAR</span>/EUR</div>
+                    <div class="currency-rate">R20.12</div>
+                    <div class="currency-change positive">+0.15%</div>
+                </div>
+                <div class="currency-card">
+                    <div class="currency-pair"><span class="zar-currency">ZAR</span>/GBP</div>
+                    <div class="currency-rate">R23.34</div>
+                    <div class="currency-change negative">-0.31%</div>
+                </div>
+                <div class="currency-card">
+                    <div class="currency-pair"><span class="zar-currency">ZAR</span>/BTC</div>
+                    <div class="currency-rate zar">805,432</div>
+                    <div class="currency-change positive">+2.45%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trading Interface -->
+        <div class="trading-interface">
+            <!-- Chart Area -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>USD/ZAR Live Chart</h3>
+                    <div class="instrument-selector">
+                        <button class="instrument-btn active">USD/ZAR</button>
+                        <button class="instrument-btn">EUR/ZAR</button>
+                        <button class="instrument-btn">GBP/ZAR</button>
+                        <button class="instrument-btn">BTC/ZAR</button>
+                    </div>
+                </div>
+                <div id="chart-area" style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                        <p>Live Trading Chart</p>
+                        <small>Connect to TradingView, MetaTrader 5, or local SA data feeds</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Form -->
+            <div class="order-form-sa">
+                <h3 style="margin-bottom: 1.5rem; color: var(--gold);">Trade USD/ZAR</h3>
+                
+                <div class="order-type-selector">
+                    <div class="order-type-btn active">Market</div>
+                    <div class="order-type-btn">Limit</div>
+                    <div class="order-type-btn">Stop</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Amount in ZAR</label>
+                    <input type="number" class="form-control" id="amount-zar" placeholder="10,000" value="10000">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Leverage</label>
+                    <select class="form-control" id="leverage">
+                        <option>1:1 (No Leverage)</option>
+                        <option>1:5</option>
+                        <option>1:10</option>
+                        <option selected>1:20</option>
+                        <option>1:50</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Stop Loss</label>
+                    <input type="number" class="form-control" placeholder="R18.30">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Take Profit</label>
+                    <input type="number" class="form-control" placeholder="R18.60">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Estimated Margin Required</label>
+                    <div style="padding: 1rem; background: rgba(255,184,28,0.1); border-radius: 6px; text-align: center;">
+                        <span class="zar" style="font-size: 1.5rem; font-weight: 700;">500.00</span>
+                    </div>
+                </div>
+                
+                <button class="btn-trade btn-buy">
+                    <i class="fas fa-arrow-up"></i> BUY USD/ZAR
+                </button>
+                <button class="btn-trade btn-sell">
+                    <i class="fas fa-arrow-down"></i> SELL USD/ZAR
+                </button>
+            </div>
+        </div>
+
+        <!-- SA Stocks -->
+        <section class="sa-market-section">
+            <h2 class="section-title">
+                <i class="fas fa-building"></i>
+                JSE Top Stocks
+            </h2>
+            
+            <div class="sa-stocks-grid">
+                <div class="stock-card">
+                    <div class="stock-symbol">NPN</div>
+                    <div class="stock-name">Naspers Ltd</div>
+                    <div class="stock-price zar">3,245.50</div>
+                    <div class="stock-change positive">+1.8%</div>
+                </div>
+                <div class="stock-card">
+                    <div class="stock-symbol">BGA</div>
+                    <div class="stock-name">Barclays Africa</div>
+                    <div class="stock-price zar">189.75</div>
+                    <div class="stock-change positive">+0.9%</div>
+                </div>
+                <div class="stock-card">
+                    <div class="stock-symbol">SOL</div>
+                    <div class="stock-name">Sasol Ltd</div>
+                    <div class="stock-price zar">245.30</div>
+                    <div class="stock-change negative">-1.2%</div>
+                </div>
+                <div class="stock-card">
+                    <div class="stock-symbol">MTN</div>
+                    <div class="stock-name">MTN Group</div>
+                    <div class="stock-price zar">134.80</div>
+                    <div class="stock-change positive">+2.1%</div>
+                </div>
+                <div class="stock-card">
+                    <div class="stock-symbol">VOD</div>
+                    <div class="stock-name">Vodacom</div>
+                    <div class="stock-price zar">156.90</div>
+                    <div class="stock-change positive">+0.7%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SA Regulatory Compliance -->
+        <div class="compliance-banner">
+            <h3><i class="fas fa-shield-alt"></i> FSCA Regulated & Compliant</h3>
+            <p>TradeZA is registered with the Financial Sector Conduct Authority (FSCA) in South Africa. FSP No: 12345</p>
+            <div class="fsca-badge">
+                <i class="fas fa-check-circle" style="color: var(--gold);"></i>
+                <span>FSCA Authorised Financial Services Provider</span>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <i class="fas fa-university"></i>
+                    <span>EFT (SA Banks)</span>
+                </div>
+                <div class="payment-method">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>PayFast</span>
+                </div>
+                <div class="payment-method">
+                    <i class="fas fa-qrcode"></i>
+                    <span>SnapScan</span>
+                </div>
+                <div class="payment-method">
+                    <i class="fab fa-bitcoin"></i>
+                    <span>Crypto (ZAR)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-sa">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradeZA</h4>
+                <p>South Africa's premier trading platform offering access to JSE, Forex, and global markets.</p>
+                <p>📍 Johannesburg & Cape Town</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>SA Markets</h4>
+                <ul>
+                    <li><a href="#">JSE Listed Stocks</a></li>
+                    <li><a href="#">ZAR Currency Pairs</a></li>
+                    <li><a href="#">SA Bonds & ETFs</a></li>
+                    <li><a href="#">Commodities (Gold, Platinum)</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>SA Resources</h4>
+                <ul>
+                    <li><a href="#">SARS Tax Guidance</a></li>
+                    <li><a href="#">FSCA Regulations</a></li>
+                    <li><a href="#">SA Trading Hours</a></li>
+                    <li><a href="#">Public Holidays Schedule</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 0861 TRADEZA</li>
+                    <li><i class="fas fa-envelope"></i> support@tradeza.co.za</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri 8:00-18:00 SAST</li>
+                    <li><i class="fas fa-language"></i> English & Afrikaans</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <p><strong>Risk Warning:</strong> Trading carries significant risk of loss. CFD and Forex trading are not suitable for all investors. 
+            South African residents should consider their investment objectives and seek independent financial advice if necessary.</p>
+            <p>© 2024 TradeZA (Pty) Ltd. Registered in South Africa. Company Reg No: 2023/123456/07</p>
+        </div>
+    </footer>
+
+    <script>
+        // South Africa Trading Platform Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // ZAR formatting
+            function formatZAR(amount) {
+                return 'R ' + parseFloat(amount).toLocaleString('en-ZA', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+            
+            // Update all ZAR values
+            document.querySelectorAll('.zar').forEach(el => {
+                if (!el.textContent.includes('R')) {
+                    const value = parseFloat(el.textContent.replace(/[^0-9.-]+/g, ""));
+                    if (!isNaN(value)) {
+                        el.textContent = formatZAR(value);
+                    }
+                }
+            });
+            
+            // SA Market Data Simulation
+            const jseIndices = [
+                { name: 'JSE Top 40', value: 68245.12, change: 1.24 },
+                { name: 'ALSI', value: 72189.34, change: 0.89 },
+                { name: 'USD/ZAR', value: 18.45, change: -0.45 }
+            ];
+            
+            // Simulate market updates
+            function updateSAMarkets() {
+                document.querySelectorAll('.index-card').forEach((card, index) => {
+                    if (index < jseIndices.length) {
+                        const indexData = jseIndices[index];
+                        const change = (Math.random() - 0.5) * 0.5;
+                        const newValue = indexData.value * (1 + change/100);
+                        const newChange = indexData.change + change;
+                        
+                        const valueElement = card.querySelector('.index-value');
+                        const changeElement = card.querySelector('.index-change');
+                        
+                        valueElement.textContent = indexData.name.includes('USD/ZAR') ? 
+                            'R' + newValue.toFixed(2) : formatZAR(newValue);
+                        
+                        changeElement.textContent = (newChange >= 0 ? '+' : '') + newChange.toFixed(2) + '%';
+                        changeElement.className = newChange >= 0 ? 'index-change positive' : 'index-change negative';
+                    }
+                });
+                
+                // Update currency pairs
+                updateCurrencyPairs();
+            }
+            
+            // Update currency pairs
+            function updateCurrencyPairs() {
+                const pairs = [
+                    { rate: 18.45, change: -0.23 },
+                    { rate: 20.12, change: 0.15 },
+                    { rate: 23.34, change: -0.31 },
+                    { rate: 805432, change: 2.45 }
+                ];
+                
+                document.querySelectorAll('.currency-card').forEach((card, index) => {
+                    if (index < pairs.length) {
+                        const pair = pairs[index];
+                        const rateChange = (Math.random() - 0.5) * 0.3;
+                        const newRate = pair.rate * (1 + rateChange/100);
+                        const newChange = pair.change + rateChange;
+                        
+                        const rateElement = card.querySelector('.currency-rate');
+                        const changeElement = card.querySelector('.currency-change');
+                        
+                        if (index === 3) { // BTC/ZAR
+                            rateElement.innerHTML = formatZAR(newRate);
+                        } else {
+                            rateElement.textContent = 'R' + newRate.toFixed(2);
+                        }
+                        
+                        changeElement.textContent = (newChange >= 0 ? '+' : '') + newChange.toFixed(2) + '%';
+                        changeElement.className = newChange >= 0 ? 'currency-change positive' : 'currency-change negative';
+                    }
+                });
+            }
+            
+            // Trading functionality
+            const amountInput = document.getElementById('amount-zar');
+            const leverageSelect = document.getElementById('leverage');
+            const marginDisplay = document.querySelector('.zar[style*="font-size: 1.5rem"]');
+            
+            function calculateMargin() {
+                const amount = parseFloat(amountInput.value) || 10000;
+                const leverage = leverageSelect.value;
+                const leverageRatio = parseFloat(leverage.split(':')[1]) || 1;
+                const marginRequired = amount / leverageRatio;
+                
+                marginDisplay.textContent = formatZAR(marginRequired);
+            }
+            
+            amountInput.addEventListener('input', calculateMargin);
+            leverageSelect.addEventListener('change', calculateMargin);
+            
+            // Buy/Sell buttons
+            document.querySelector('.btn-buy').addEventListener('click', function() {
+                const amount = parseFloat(amountInput.value) || 10000;
+                if (confirm(`Confirm BUY order for ${formatZAR(amount)} on USD/ZAR?`)) {
+                    alert('Order placed successfully!\n\n' +
+                          'South African trading regulations require:\n' +
+                          '1. Order confirmation sent to your registered email\n' +
+                          '2. Trade confirmation within 24 hours\n' +
+                          '3. SARS tax documentation available in your account');
+                }
+            });
+            
+            document.querySelector('.sell').addEventListener('click', function() {
+                const amount = parseFloat(amountInput.value) || 10000;
+                if (confirm(`Confirm SELL order for ${formatZAR(amount)} on USD/ZAR?`)) {
+                    alert('Order placed successfully!\n\n' +
+                          'Order Reference: TRD-ZA-' + new Date().getTime());
+                }
+            });
+            
+            // Instrument selector
+            document.querySelectorAll('.instrument-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.instrument-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const instrument = this.textContent;
+                    alert(`Switched to ${instrument} chart\n\nLive data from JSE/SA markets will load here`);
+                });
+            });
+            
+            // Order type selector
+            document.querySelectorAll('.order-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.order-type-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Initialize calculations
+            calculateMargin();
+            
+            // Simulate live market updates
+            setInterval(updateSAMarkets, 5000);
+            
+            // SA Time display
+            function updateSATime() {
+                const now = new Date();
+                const saTime = now.toLocaleTimeString('en-ZA', { 
+                    timeZone: 'Africa/Johannesburg',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                document.querySelectorAll('.sa-time').forEach(el => {
+                    el.textContent = 'SAST: ' + saTime;
+                });
+            }
+            
+            // Add SA time to header
+            const timeElement = document.createElement('div');
+            timeElement.className = 'sa-time';
+            timeElement.style.cssText = 'color: var(--gold); font-weight: 600;';
+            document.querySelector('.user-area').prepend(timeElement);
+            updateSATime();
+            setInterval(updateSATime, 1000);
+        });
+    </script>
+</body>
+</html>
